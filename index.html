@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANTAGE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --accent: #ff0055;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        #gpu-engine {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            /* cover the crime scene */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        #interface {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            background: rgba(5, 5, 5, 0.85);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5vw;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            letter-spacing: -1px;
+            font-size: 1.2rem;
+        }
+        .brand span { color: var(--accent); }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #fff 0%, #666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            background: var(--text-main);
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+        .cta-button:hover { transform: scale(1.05); background: var(--accent); color: #fff; }
+
+        /* Grid Section */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 5vw 100px 5vw;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        .card:hover { border-color: var(--accent); }
+
+        .icon {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+        .card h3 { margin: 0 0 10px 0; font-weight: 600; }
+        .card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0; }
+
+        #btn, #config, #apply, #cancle, #kernel { display: none !important; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gpu-engine">
+        <canvas id="c1"></canvas>
+    </div>
+
+    <div id="interface">
+        <nav>
+            <div class="brand">VANTAGE<span>_OS</span></div>
+            <div class="nav-links">
+                <a href="#">Platform</a>
+                <a href="#">Documentation</a>
+                <a href="#">Login</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <h1>The Infrastructure<br>for Infinite Scale.</h1>
+            <p class="subtitle">Deploy autonomous neural networks with zero latency. Built for the next generation of silicon.</p>
+            <a href="#" class="cta-button">Initialize Core</a>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <span class="icon">>_ SYSTEM_READY</span>
+                <h3>Hyper-Threaded</h3>
+                <p>Our kernel bypass technology reduces context switching, ensuring your data pipelines remain uninterrupted.</p>
+            </div>
+            <div class="card">
+                <span class="icon">>_ ENCRYPTION_ON</span>
+                <h3>Zero Knowledge</h3>
+                <p>Client-side encryption means we never see your keys. Absolute privacy by mathematical design.</p>
+            </div>
+            <div class="card">
+                <span class="icon">>_ GLOBAL_SYNC</span>
+                <h3>Edge Compute</h3>
+                <p>Distributed nodes across 40 regions provide millisecond latency to 99% of the global population.</p>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); color: #444; font-size: 0.8rem;">
+            SYSTEM STATUS: OPERATIONAL &nbsp;|&nbsp; VANTAGE SYSTEMS INC © 2026 by Htfi
+        </footer>
+    </div>
+
+    <script>
+    // Fullscreen Canvas
+    function resizeCanvas() {
+        var canvas = document.getElementById("c1");
+        var dpr = (window.devicePixelRatio || 1) * 3.0; //  supersampling
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // ORIGINAL SHADER LOGIC dont change -me from the past
+    var cx, cy;
+    var glposition, glright, glforward, glup, glorigin, glx, gly, gllen;
+    var canvas, gl;
+    var date = new Date();
+    var t2,t1 = date.getTime();
+    var len = 1.6, ang1 = 2.8, ang2 = 0.4, cenx = 0.0, ceny = 0.0, cenz = 0.0;
+
+    // The calculation kernel
+    var KERNEL = "float kernal(vec3 ver){\n" +
+           "   vec3 a;\n" +
+           "float b,c,d,e;\n" +
+           "   a=ver;\n" +
+           "   for(int i=0;i<100;i++){\n" +
+           "       b=length(a);\n" +
+           "       c=atan(a.y,a.x)*8.0;\n" +
+           "       e=1.0/b;\n" +
+           "       d=acos(a.z/b)*8.0;\n" +
+           "       b=pow(b,8.0);\n" +
+           "       a=vec3(b*sin(d)*cos(c),b*sin(d)*sin(c),b*cos(d))+ver;\n" +
+           "       if(b>6.0){\n" +
+           "           break;\n" +
+           "       }\n" +
+           "   }" +
+           "   return 4.0-a.x*a.x-a.y*a.y-a.z*a.z;" +
+           "}";
+
+    var vertshade, fragshader, shaderProgram;
+
+    function ontimer() {
+        ang1+=0.01;
+        draw();
+        window.requestAnimationFrame(ontimer);
+    }
+
+    function draw() {
+        date = new Date();
+        var t2 = date.getTime();
+        t1 = t2;
+        gl.uniform1f(glx, cx * 2.0 / (cx + cy));
+        gl.uniform1f(gly, cy * 2.0 / (cx + cy));
+        gl.uniform1f(gllen, len);
+        gl.uniform3f(glorigin, len * Math.cos(ang1) * Math.cos(ang2) + cenx, len * Math.sin(ang2) + ceny, len * Math.sin(ang1) * Math.cos(ang2) + cenz);
+        gl.uniform3f(glright, Math.sin(ang1), 0, -Math.cos(ang1));
+        gl.uniform3f(glup, -Math.sin(ang2) * Math.cos(ang1), Math.cos(ang2), -Math.sin(ang2) * Math.sin(ang1));
+        gl.uniform3f(glforward, -Math.cos(ang1) * Math.cos(ang2), -Math.sin(ang2), -Math.sin(ang1) * Math.cos(ang2));
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.finish(); // Force GPU draw smth smth
+    }
+
+    window.onload = function () {
+        canvas = document.getElementById('c1');
+        resizeCanvas();
+        cx = canvas.width;
+        cy = canvas.height;
+
+        var positions = [-1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, 1.0, 0.0];
+        var VSHADER_SOURCE = "#version 100 \n precision highp float; attribute vec4 position; varying vec3 dir, localdir; uniform vec3 right, forward, up, origin; uniform float x,y; void main() { gl_Position = position; dir = forward + right * position.x*x + up * position.y*y; localdir.x = position.x*x; localdir.y = position.y*y; localdir.z = -1.0; } ";
+        var FSHADER_SOURCE = "#version 100 \n #define PI 3.14159265358979324\n #define M_L 0.3819660113\n #define M_R 0.6180339887\n #define MAXR 8\n #define SOLVER 8\n precision highp float;\n float kernal(vec3 ver)\n; uniform vec3 right, forward, up, origin;\n varying vec3 dir, localdir;\n uniform float len;\n vec3 ver;\n int sign; float v, v1, v2; float r1, r2, r3, r4, m1, m2, m3, m4; vec3 n, reflect; const float step = 0.0001; vec3 color; void main() { color.r=0.0; color.g=0.0; color.b=0.0; sign=0; v1 = kernal(origin + dir * (step*len)); v2 = kernal(origin); for (int k = 2; k < 10000; k++) { ver = origin + dir * (step*len*float(k)); v = kernal(ver); if (v > 0.0 && v1 < 0.0) { r1 = step * len*float(k - 1); r2 = step * len*float(k); m1 = kernal(origin + dir * r1); m2 = kernal(origin + dir * r2); for (int l = 0; l < SOLVER; l++) { r3 = r1 * 0.5 + r2 * 0.5; m3 = kernal(origin + dir * r3); if (m3 > 0.0) { r2 = r3; m2 = m3; } else { r1 = r3; m1 = m3; } } if (r3 < 2.0 * len) { sign=1; break; } } if (v < v1&&v1>v2&&v1 < 0.0 && (v1*2.0 > v || v1 * 2.0 > v2)) { r1 = step * len*float(k - 2); r2 = step * len*(float(k) - 2.0 + 2.0*M_L); r3 = step * len*(float(k) - 2.0 + 2.0*M_R); r4 = step * len*float(k); m2 = kernal(origin + dir * r2); m3 = kernal(origin + dir * r3); for (int l = 0; l < MAXR; l++) { if (m2 > m3) { r4 = r3; r3 = r2; r2 = r4 * M_L + r1 * M_R; m3 = m2; m2 = kernal(origin + dir * r2); } else { r1 = r2; r2 = r3; r3 = r4 * M_R + r1 * M_L; m2 = m3; m3 = kernal(origin + dir * r3); } } if (m2 > 0.0) { r1 = step * len*float(k - 2); r2 = r2; m1 = kernal(origin + dir * r1); m2 = kernal(origin + dir * r2); for (int l = 0; l < SOLVER; l++) { r3 = r1 * 0.5 + r2 * 0.5; m3 = kernal(origin + dir * r3); if (m3 > 0.0) { r2 = r3; m2 = m3; } else { r1 = r3; m1 = m3; } } if (r3 < 2.0 * len&&r3> step*len) { sign=1; break; } } else if (m3 > 0.0) { r1 = step * len*float(k - 2); r2 = r3; m1 = kernal(origin + dir * r1); m2 = kernal(origin + dir * r2); for (int l = 0; l < SOLVER; l++) { r3 = r1 * 0.5 + r2 * 0.5; m3 = kernal(origin + dir * r3); if (m3 > 0.0) { r2 = r3; m2 = m3; } else { r1 = r3; m1 = m3; } } if (r3 < 2.0 * len&&r3> step*len) { sign=1; break; } } } v2 = v1; v1 = v; } if (sign==1) { ver = origin + dir*r3 ; r1=ver.x*ver.x+ver.y*ver.y+ver.z*ver.z; n.x = kernal(ver - right * (r3*0.00025)) - kernal(ver + right * (r3*0.00025)); n.y = kernal(ver - up * (r3*0.00025)) - kernal(ver + up * (r3*0.00025)); n.z = kernal(ver + forward * (r3*0.00025)) - kernal(ver - forward * (r3*0.00025)); r3 = n.x*n.x+n.y*n.y+n.z*n.z; n = n * (1.0 / sqrt(r3)); ver = localdir; r3 = ver.x*ver.x+ver.y*ver.y+ver.z*ver.z; ver = ver * (1.0 / sqrt(r3)); reflect = n * (-2.0*dot(ver, n)) + ver; r3 = reflect.x*0.276+reflect.y*0.920+reflect.z*0.276; r4 = n.x*0.276+n.y*0.920+n.z*0.276; r3 = max(0.0,r3); r3 = r3 * r3*r3*r3; r3 = r3 * 0.45 + r4 * 0.25 + 0.3; n.x = sin(r1*10.0)*0.5+0.5; n.y = sin(r1*10.0+2.05)*0.5+0.5; n.z = sin(r1*10.0-2.05)*0.5+0.5; color = n*r3; } gl_FragColor = vec4(color.x, color.y, color.z, 1.0); }";
+
+        gl = canvas.getContext('webgl', { alpha: false }); // Alpha false speeds up some calculations, good lol
+        vertshader = gl.createShader(gl.VERTEX_SHADER);
+        fragshader = gl.createShader(gl.FRAGMENT_SHADER);
+        shaderProgram = gl.createProgram();
+
+        gl.shaderSource(vertshader, VSHADER_SOURCE);
+        gl.compileShader(vertshader);
+        gl.shaderSource(fragshader, FSHADER_SOURCE + KERNEL);
+        gl.compileShader(fragshader);
+
+        gl.attachShader(shaderProgram, vertshader);
+        gl.attachShader(shaderProgram, fragshader);
+        gl.linkProgram(shaderProgram);
+        gl.useProgram(shaderProgram);
+
+        glposition = gl.getAttribLocation(shaderProgram, 'position');
+        glright = gl.getUniformLocation(shaderProgram, 'right');
+        glforward = gl.getUniformLocation(shaderProgram, 'forward');
+        glup = gl.getUniformLocation(shaderProgram, 'up');
+        glorigin = gl.getUniformLocation(shaderProgram, 'origin');
+        glx = gl.getUniformLocation(shaderProgram, 'x');
+        gly = gl.getUniformLocation(shaderProgram, 'y');
+        gllen = gl.getUniformLocation(shaderProgram, 'len');
+
+        var buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+        gl.vertexAttribPointer(glposition, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(glposition);
+
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        draw();
+        window.requestAnimationFrame(ontimer);
+    }
+    </script>
+</body>
+</html>
